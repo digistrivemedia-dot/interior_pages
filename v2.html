@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaxMi Enterprises — Design & Build Interior Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow:      #F5C518;
+    --yellow-deep: #E6B000;
+    --yellow-pale: #FFF3B0;
+    --yellow-glow: #FFDC5E;
+    --amber:       #D4820A;
+    --ink:         #1A1409;
+    --ink2:        #2D2410;
+    --ink3:        #3D3318;
+    --brown:       #6B4E1A;
+    --cream:       #FEFAE8;
+    --cream2:      #FFF7D6;
+    --cream3:      #FFFBEC;
+    --warm-white:  #FFFDF5;
+    --muted:       #8C7B52;
+    --muted2:      #B5A068;
+    --border:      rgba(180,140,30,0.18);
+    --border-dark: rgba(180,140,30,0.35);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--cream2); }
+  ::-webkit-scrollbar-thumb { background: var(--yellow-deep); }
+
+  /* CURSOR */
+  #cur { position: fixed; width: 12px; height: 12px; background: var(--ink); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.1s; }
+  #cur-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid var(--amber); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width .3s, height .3s, border-color .3s; }
+  #cur-ring.big { width: 64px; height: 64px; border-color: var(--yellow-deep); background: rgba(245,197,24,0.06); }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025; mix-blend-mode: multiply;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 28px 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(254,250,232,0.92);
+    backdrop-filter: blur(16px);
+    padding: 16px 64px;
+    border-bottom: 1px solid var(--border-dark);
+    box-shadow: 0 4px 40px rgba(180,140,0,0.08);
+  }
+  .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-badge {
+    width: 46px; height: 46px;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px; color: var(--ink);
+    position: relative; overflow: hidden;
+    box-shadow: 3px 3px 0 var(--amber);
+  }
+  .logo-badge::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 60%);
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: 1px; }
+  .logo-sub { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--amber); margin-top: 3px; }
+
+  .nav-links { display: flex; gap: 38px; list-style: none; }
+  .nav-links a { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--ink3); text-decoration: none; transition: color 0.25s; position: relative; padding-bottom: 3px; }
+  .nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--yellow); transition:width 0.3s; }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-links a:hover::after { width:100%; }
+
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 28px; background: var(--ink); color: var(--yellow);
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s; box-shadow: 3px 3px 0 var(--yellow-deep);
+  }
+  .nav-btn:hover { background: var(--yellow); color: var(--ink); box-shadow: 3px 3px 0 var(--amber); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; position: relative;
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 160px 64px 100px;
+    position: relative; z-index: 2;
+  }
+  .hero-right {
+    position: relative; background: var(--yellow);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-right-inner {
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+  .hero-right-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(140px,18vw,260px);
+    color: var(--ink); line-height: 0.85;
+    opacity: 0.12; user-select: none;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    white-space: nowrap;
+  }
+  .hero-right-content {
+    position: relative; z-index: 3;
+    display: flex; flex-direction: column; gap: 50px; padding: 40px;
+  }
+  .hero-stat-box {
+    background: var(--ink); color: var(--yellow);
+    padding: 36px 40px;
+    box-shadow: 6px 6px 0 var(--amber);
+    text-align: left;
+  }
+  .hero-stat-box-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px; line-height: 1; margin-bottom: 6px;
+  }
+  .hero-stat-box-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(245,197,24,0.7);
+  }
+  .hero-right-pattern {
+    position: absolute; inset: 0; opacity: 0.08;
+    background-image: repeating-linear-gradient(45deg, var(--ink) 0, var(--ink) 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 32px;
+    opacity: 0; animation: fup 0.7s 0.2s ease forwards;
+  }
+  .hero-eyebrow-dot { width: 10px; height: 10px; background: var(--yellow); flex-shrink: 0; }
+  .hero-eyebrow-text { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--amber); }
+
+  .hero-h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 6.5vw, 96px);
+    line-height: 0.95; color: var(--ink);
+    margin-bottom: 32px;
+    opacity: 0; animation: fup 0.8s 0.35s ease forwards;
+  }
+  .hero-h1 em { font-style: italic; color: var(--amber); }
+  .hero-h1 .block { display: block; }
+  .hero-h1 .hl {
+    position: relative; display: inline-block;
+  }
+  .hero-h1 .hl::after {
+    content: ''; position: absolute; bottom: 4px; left: 0; right: 0;
+    height: 14px; background: var(--yellow); z-index: -1; opacity: 0.6;
+    transform: rotate(-0.8deg);
+  }
+
+  .hero-desc {
+    font-size: 16px; color: var(--muted); line-height: 1.85;
+    max-width: 420px; margin-bottom: 48px;
+    opacity: 0; animation: fup 0.8s 0.5s ease forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fup 0.8s 0.65s ease forwards;
+  }
+  .btn-fill {
+    padding: 18px 40px; background: var(--yellow); color: var(--ink);
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none;
+    box-shadow: 4px 4px 0 var(--amber); transition: all 0.25s;
+  }
+  .btn-fill:hover { background: var(--yellow-deep); transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--amber); }
+  .btn-outline {
+    padding: 18px 40px; border: 2px solid var(--ink); color: var(--ink);
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--yellow); }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 40px; left: 64px; z-index: 3;
+    display: flex; align-items: center; gap: 14px;
+    opacity: 0; animation: fup 0.8s 1s ease forwards;
+  }
+  .scroll-wheel {
+    width: 26px; height: 42px; border: 2px solid var(--ink);
+    border-radius: 14px; position: relative;
+  }
+  .scroll-wheel::after {
+    content: ''; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 8px; background: var(--yellow-deep); border-radius: 2px;
+    animation: wheel 1.8s ease infinite;
+  }
+  @keyframes wheel { 0%,100%{top:7px;opacity:1} 60%{top:22px;opacity:0} }
+  .scroll-text { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); }
+
+  @keyframes fup { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fright { from{opacity:0;transform:translateX(28px)} to{opacity:1;transform:translateX(0)} }
+
+  /* TICKER */
+  .ticker {
+    background: var(--ink); overflow: hidden;
+    border-top: 3px solid var(--yellow); border-bottom: 3px solid var(--yellow);
+    padding: 0;
+  }
+  .ticker-track {
+    display: flex; animation: tick 28s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 0;
+    padding: 16px 0;
+  }
+  .ticker-item span {
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--cream2);
+    padding: 0 32px;
+  }
+  .ticker-item .sep { color: var(--yellow); font-size: 18px; padding: 0; }
+  @keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTIONS */
+  section { padding: 130px 64px; position: relative; }
+
+  .label-row { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .label-dash { width: 32px; height: 3px; background: var(--yellow); }
+  .label-txt { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; color: var(--amber); }
+
+  .section-h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px,4.5vw,68px);
+    line-height: 1.02; color: var(--ink);
+  }
+  .section-h2 em { font-style: italic; color: var(--amber); }
+
+  /* ABOUT */
+  #about { background: var(--warm-white); }
+  .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-big-card {
+    background: var(--yellow); padding: 60px;
+    box-shadow: 8px 8px 0 var(--amber);
+    position: relative; overflow: hidden;
+  }
+  .about-big-card::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0, rgba(0,0,0,0.04) 1px, transparent 0, transparent 50%);
+    background-size: 16px 16px;
+  }
+  .about-big-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 160px; line-height: 1; color: var(--ink);
+    font-weight: 400; position: relative; z-index: 1;
+  }
+  .about-big-line { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--ink3); position: relative; z-index: 1; }
+  .about-mini-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;
+  }
+  .about-mini {
+    background: var(--cream); padding: 22px;
+    border-top: 3px solid var(--yellow);
+  }
+  .about-mini-num { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--ink); line-height: 1; }
+  .about-mini-lbl { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  .about-text-block .section-h2 { margin-bottom: 26px; }
+  .about-p { font-size: 16px; color: var(--muted); line-height: 1.9; margin-bottom: 18px; }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .pill {
+    padding: 9px 20px; border: 2px solid var(--border-dark);
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--ink3);
+    transition: all 0.25s;
+  }
+  .pill:hover { background: var(--yellow); border-color: var(--yellow); }
+
+  /* SERVICES */
+  #services { background: var(--ink); }
+  #services .label-txt { color: var(--yellow-glow); }
+  #services .label-dash { background: var(--yellow); }
+  #services .section-h2 { color: var(--cream); }
+  #services .section-h2 em { color: var(--yellow); }
+  .services-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 70px; }
+  .services-sub { font-size: 15px; color: rgba(255,251,236,0.55); max-width: 360px; line-height: 1.8; }
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
+  .svc {
+    background: var(--ink2); padding: 52px 40px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s, transform 0.3s;
+    border-bottom: 3px solid transparent;
+  }
+  .svc::after { content:''; position:absolute; bottom:0;left:0; width:0; height:3px; background:var(--yellow); transition:width 0.4s; }
+  .svc:hover { background: var(--ink3); }
+  .svc:hover::after { width: 100%; }
+  .svc-n {
+    font-family: 'DM Serif Display', serif;
+    font-size: 80px; color: rgba(245,197,24,0.07);
+    position: absolute; top: 10px; right: 20px; line-height: 1;
+  }
+  .svc-icon {
+    width: 56px; height: 56px; background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 28px;
+    box-shadow: 3px 3px 0 var(--amber);
+    position: relative; z-index: 1;
+    transition: transform 0.3s;
+  }
+  .svc:hover .svc-icon { transform: rotate(-6deg) scale(1.08); }
+  .svc-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; color: var(--cream); margin-bottom: 14px;
+    position: relative; z-index: 1;
+    transition: color 0.3s;
+  }
+  .svc:hover .svc-title { color: var(--yellow-glow); }
+  .svc-text { font-size: 14px; color: rgba(255,251,236,0.5); line-height: 1.8; position: relative; z-index:1; }
+
+  /* PROJECTS */
+  #projects { background: var(--cream2); }
+  .projects-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .see-all {
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--amber);
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+    border-bottom: 2px solid var(--yellow-deep); padding-bottom: 3px;
+    transition: gap 0.25s;
+  }
+  .see-all:hover { gap: 14px; }
+
+  .projects-masonry { display: grid; grid-template-columns: repeat(12,1fr); grid-auto-rows: 280px; gap: 16px; }
+  .proj { grid-column: span 4; position: relative; overflow: hidden; }
+  .proj.wide { grid-column: span 6; }
+  .proj.tall { grid-row: span 2; }
+  .proj-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .proj:hover .proj-bg { transform: scale(1.07); }
+  .proj-color-1 { background: linear-gradient(135deg, #1B3A6B 0%, #0D1F3C 100%); }
+  .proj-color-2 { background: linear-gradient(135deg, #7B1D1D 0%, #3D0A0A 100%); }
+  .proj-color-3 { background: linear-gradient(135deg, #1B4332 0%, #0A2018 100%); }
+  .proj-color-4 { background: linear-gradient(135deg, #3D2B1F 0%, #1A1008 100%); }
+  .proj-color-5 { background: linear-gradient(135deg, #4A1942 0%, #2A0A28 100%); }
+  .proj-color-6 { background: linear-gradient(135deg, #1A3A1A 0%, #0A200A 100%); }
+  .proj-placeholder {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 20px;
+  }
+  .proj-placeholder-icon { font-size: 44px; opacity: 0.3; }
+  .proj-placeholder-name { font-family: 'DM Serif Display', serif; font-size: 20px; color: rgba(255,251,236,0.25); text-align: center; }
+  .proj-info {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+    padding: 28px; display: flex; flex-direction: column; justify-content: flex-end;
+    opacity: 0; transition: opacity 0.35s;
+  }
+  .proj:hover .proj-info { opacity: 1; }
+  .proj-tag { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow); margin-bottom: 6px; }
+  .proj-name { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--cream); }
+  .proj-sub { font-size: 12px; color: rgba(255,251,236,0.65); margin-top: 4px; }
+
+  /* BRANDS */
+  #brands { background: var(--yellow); padding: 100px 64px; }
+  #brands .label-txt { color: var(--amber); }
+  #brands .section-h2 { color: var(--ink); }
+  #brands .section-h2 em { color: var(--ink2); font-style: italic; }
+  .brands-head { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 70px; }
+  .brands-desc { font-size: 16px; color: var(--ink3); line-height: 1.8; opacity: 0.75; }
+  .brands-tiled {
+    display: grid; grid-template-columns: repeat(6,1fr); gap: 2px;
+    background: rgba(0,0,0,0.12);
+  }
+  .brand-tile {
+    background: var(--yellow-pale); padding: 32px 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.25s;
+  }
+  .brand-tile:hover { background: var(--cream); }
+  .brand-tile-icon { font-size: 22px; opacity: 0.5; }
+  .brand-tile-name { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); text-align: center; line-height: 1.3; }
+  .brand-tile:hover .brand-tile-name { color: var(--amber); }
+
+  /* PROCESS */
+  #process { background: var(--warm-white); }
+  .process-wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 100px; }
+  .process-sticky { position: sticky; top: 120px; }
+  .process-sticky .section-h2 { margin-bottom: 28px; }
+  .process-p { font-size: 15px; color: var(--muted); line-height: 1.9; margin-bottom: 40px; }
+  .process-visual {
+    background: var(--yellow); padding: 50px;
+    box-shadow: 6px 6px 0 var(--amber);
+    text-align: center;
+    margin-top: 16px;
+  }
+  .process-visual-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 90px; color: var(--ink); line-height: 1;
+  }
+  .process-visual-sub { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--amber); margin-top: 8px; }
+  .steps { display: flex; flex-direction: column; }
+  .step {
+    padding: 40px 0; border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 60px 1fr; gap: 24px;
+    transition: padding-left 0.3s;
+  }
+  .step:first-child { padding-top: 0; }
+  .step:hover { padding-left: 8px; }
+  .step-n {
+    width: 42px; height: 42px; background: var(--yellow); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800;
+    box-shadow: 3px 3px 0 var(--amber); flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .step:hover .step-n { transform: rotate(-6deg); }
+  .step-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--ink); margin-bottom: 10px; transition: color 0.3s; }
+  .step:hover .step-title { color: var(--amber); }
+  .step-body { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--ink2); }
+  #testimonials .label-txt { color: var(--yellow); }
+  #testimonials .label-dash { background: var(--yellow); }
+  #testimonials .section-h2 { color: var(--cream); margin-bottom: 70px; }
+  #testimonials .section-h2 em { color: var(--yellow); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
+  .testi {
+    background: var(--ink3); padding: 52px 40px;
+    position: relative; overflow: hidden;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .testi:hover { border-color: var(--yellow); background: rgba(245,197,24,0.04); }
+  .testi-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 96px; color: rgba(245,197,24,0.15);
+    line-height: 0.7; margin-bottom: 20px; display: block;
+  }
+  .testi-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px; color: var(--cream2); line-height: 1.7;
+    font-style: italic; margin-bottom: 32px;
+  }
+  .testi-sep { width: 40px; height: 2px; background: var(--yellow); margin-bottom: 22px; }
+  .testi-who { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--cream); }
+  .testi-role { font-size: 12px; color: var(--yellow-glow); margin-top: 4px; }
+
+  /* VALUES */
+  #values { background: var(--cream); }
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .values-left .section-h2 { margin-bottom: 26px; }
+  .values-left-p { font-size: 16px; color: var(--muted); line-height: 1.9; margin-bottom: 40px; }
+  .values-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--border); }
+  .value-c {
+    background: var(--cream3); padding: 40px 34px;
+    transition: background 0.3s;
+  }
+  .value-c:hover { background: var(--yellow-pale); }
+  .value-c-icon { font-size: 30px; margin-bottom: 16px; }
+  .value-c-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--ink); margin-bottom: 10px; }
+  .value-c-text { font-size: 13px; color: var(--muted); line-height: 1.75; }
+  .value-c-line { width: 30px; height: 3px; background: var(--yellow); margin-bottom: 16px; }
+
+  /* CONTACT */
+  #contact { background: var(--ink); }
+  #contact .label-txt { color: var(--yellow); }
+  #contact .label-dash { background: var(--yellow); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+  .contact-left .section-h2 { color: var(--cream); margin-bottom: 32px; }
+  .contact-left .section-h2 em { color: var(--yellow); }
+  .contact-lead { font-size: 16px; color: rgba(255,251,236,0.6); line-height: 1.9; margin-bottom: 50px; }
+  .contact-details { display: flex; flex-direction: column; gap: 28px; }
+  .cd { display: flex; gap: 18px; align-items: flex-start; }
+  .cd-icon {
+    width: 46px; height: 46px; min-width: 46px;
+    background: var(--yellow); color: var(--ink);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    box-shadow: 3px 3px 0 var(--amber); flex-shrink: 0;
+  }
+  .cd-label { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow-glow); margin-bottom: 5px; }
+  .cd-val { font-size: 14px; color: var(--cream2); line-height: 1.6; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 18px; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cf-group { display: flex; flex-direction: column; gap: 7px; }
+  .cf-label { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,197,24,0.7); }
+  .cf-input, .cf-select, .cf-textarea {
+    background: var(--ink2); border: 1.5px solid rgba(245,197,24,0.15);
+    color: var(--cream); padding: 15px 18px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.3s, background 0.3s;
+    cursor: none;
+  }
+  .cf-input::placeholder, .cf-textarea::placeholder { color: rgba(255,251,236,0.25); }
+  .cf-input:focus, .cf-select:focus, .cf-textarea:focus { border-color: var(--yellow); background: var(--ink3); }
+  .cf-textarea { resize: vertical; min-height: 130px; }
+  .cf-select { appearance: none; color: rgba(255,251,236,0.6); }
+  .cf-submit {
+    padding: 18px 44px; background: var(--yellow); border: none;
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 800;
+    letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink);
+    cursor: none; transition: all 0.25s; box-shadow: 4px 4px 0 var(--amber);
+    align-self: flex-start;
+  }
+  .cf-submit:hover { background: var(--yellow-deep); transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--amber); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink2);
+    border-top: 3px solid var(--yellow);
+    padding: 80px 64px 40px;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-logo-name { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--yellow); margin-bottom: 16px; }
+  .footer-logo-name span { color: var(--cream); }
+  .footer-bio { font-size: 14px; color: rgba(255,251,236,0.45); line-height: 1.8; max-width: 280px; margin-bottom: 28px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .fsoc {
+    width: 38px; height: 38px; border: 1.5px solid rgba(245,197,24,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    color: rgba(245,197,24,0.6); text-decoration: none;
+    transition: all 0.25s;
+  }
+  .fsoc:hover { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  .footer-col-title { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--yellow); margin-bottom: 24px; }
+  .footer-links { display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { font-size: 13px; color: rgba(255,251,236,0.45); text-decoration: none; transition: color 0.25s; display: flex; align-items: center; gap: 8px; }
+  .footer-links a::before { content: '›'; color: var(--yellow); font-size: 14px; }
+  .footer-links a:hover { color: var(--yellow-pale); }
+  .footer-bottom {
+    border-top: 1px solid rgba(245,197,24,0.12); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 12px; color: rgba(255,251,236,0.3); }
+  .footer-copy b { color: var(--yellow); font-weight: 600; }
+  .footer-gst { font-size: 11px; color: rgba(255,251,236,0.25); letter-spacing: 1px; }
+
+  /* REVEAL ANIMATIONS */
+  .rv { opacity: 0; transform: translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .rv.on { opacity: 1; transform: translateY(0); }
+  .rvl { opacity: 0; transform: translateX(-36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .rvl.on { opacity: 1; transform: translateX(0); }
+  .rvr { opacity: 0; transform: translateX(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .rvr.on { opacity: 1; transform: translateX(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    nav { padding: 20px 30px; }
+    nav.scrolled { padding: 14px 30px; }
+    .nav-links { gap: 22px; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 140px 30px 80px; }
+    section { padding: 90px 30px; }
+    .about-wrap, .values-grid, .contact-wrap, .process-wrap { grid-template-columns: 1fr; gap: 50px; }
+    .services-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+    .projects-masonry { grid-template-columns: 1fr 1fr; }
+    .proj, .proj.wide, .proj.tall { grid-column: span 1; grid-row: span 1; }
+    .brands-tiled { grid-template-columns: repeat(3,1fr); }
+    .brands-head { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-btn { display: none; }
+    .hero-h1 { font-size: 48px; }
+    .services-grid, .testi-grid { grid-template-columns: 1fr; }
+    .projects-masonry { grid-template-columns: 1fr; }
+    .brands-tiled { grid-template-columns: repeat(2,1fr); }
+    .cf-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    footer { padding: 60px 24px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-badge">L</div>
+    <div class="logo-text">
+      <span class="logo-name">LAX·MI</span>
+      <span class="logo-sub">Enterprises</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#brands">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Start a Project ↗</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      <span class="hero-eyebrow-text">30 Years of Craft & Excellence Across India</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="block">We Build</span>
+      <span class="block hl">Remarkable</span>
+      <span class="block"><em>Interiors.</em></span>
+    </h1>
+    <p class="hero-desc">Design & Build Interior + Construction Solutions for Restaurants, Cafés, Retail Shops, Pubs & Corporate Offices — delivered on time, on budget, every time.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-fill">View Our Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-wheel"></div>
+      <span class="scroll-text">Scroll Down</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-pattern"></div>
+    <div class="hero-right-num">30</div>
+    <div class="hero-right-content">
+      <div class="hero-stat-box">
+        <div class="hero-stat-box-num">350+</div>
+        <div class="hero-stat-box-label">Projects Delivered</div>
+      </div>
+      <div class="hero-stat-box" style="background:var(--cream);color:var(--ink);box-shadow:6px 6px 0 var(--amber);">
+        <div class="hero-stat-box-num" style="color:var(--ink)">Pan India</div>
+        <div class="hero-stat-box-label" style="color:var(--muted)">Presence Across Cities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span>Restaurants</span><span class="sep">✦</span><span>Cafés & Bakeries</span><span class="sep">✦</span><span>Retail Shops</span><span class="sep">✦</span><span>Corporate Offices</span><span class="sep">✦</span><span>Cloud Kitchens</span><span class="sep">✦</span><span>Pubs & Bars</span><span class="sep">✦</span><span>MEP Services</span><span class="sep">✦</span><span>Design & Build</span><span class="sep">✦</span><span>Project Management</span><span class="sep">✦</span><span>Civil Interiors</span><span class="sep">✦</span></div>
+    <div class="ticker-item"><span>Restaurants</span><span class="sep">✦</span><span>Cafés & Bakeries</span><span class="sep">✦</span><span>Retail Shops</span><span class="sep">✦</span><span>Corporate Offices</span><span class="sep">✦</span><span>Cloud Kitchens</span><span class="sep">✦</span><span>Pubs & Bars</span><span class="sep">✦</span><span>MEP Services</span><span class="sep">✦</span><span>Design & Build</span><span class="sep">✦</span><span>Project Management</span><span class="sep">✦</span><span>Civil Interiors</span><span class="sep">✦</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-visual rvl">
+      <div class="about-big-card">
+        <div class="about-big-num">30</div>
+        <div class="about-big-line">Years of Excellence</div>
+      </div>
+      <div class="about-mini-cards">
+        <div class="about-mini">
+          <div class="about-mini-num">350+</div>
+          <div class="about-mini-lbl">Projects Done</div>
+        </div>
+        <div class="about-mini">
+          <div class="about-mini-num">Pan India</div>
+          <div class="about-mini-lbl">City Presence</div>
+        </div>
+        <div class="about-mini">
+          <div class="about-mini-num">40+</div>
+          <div class="about-mini-lbl">Brands Served</div>
+        </div>
+        <div class="about-mini">
+          <div class="about-mini-num">100%</div>
+          <div class="about-mini-lbl">Quality Commitment</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text-block rvr">
+      <div class="label-row">
+        <div class="label-dash"></div>
+        <span class="label-txt">Who We Are</span>
+      </div>
+      <h2 class="section-h2">Crafting Spaces<br>that <em>Inspire</em></h2>
+      <p class="about-p" style="margin-top:24px">With over 30 years of experience, LaxMi Enterprises is a Design & Build solution company offering Civil Interior Contracting, MEP and Project Management Services across India.</p>
+      <p class="about-p">Formerly known as Amrit Enterprises, we've built over 350 QSR restaurants, cafes, cloud kitchens, retail shops and offices — for the country's most celebrated brands.</p>
+      <div class="about-pills">
+        <div class="pill">Retail Shops</div>
+        <div class="pill">Restaurants</div>
+        <div class="pill">Cafés & Pubs</div>
+        <div class="pill">Offices</div>
+        <div class="pill">Cloud Kitchens</div>
+        <div class="pill">Hotels</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-head rv">
+    <div>
+      <div class="label-row"><div class="label-dash"></div><span class="label-txt">What We Do</span></div>
+      <h2 class="section-h2">Full-Spectrum<br><em>Interior Solutions</em></h2>
+    </div>
+    <p class="services-sub">Everything you need to take a raw space to a thriving business — under one roof.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc rv" style="transition-delay:.05s">
+      <div class="svc-n">01</div>
+      <div class="svc-icon">🏗️</div>
+      <h3 class="svc-title">Civil & Construction</h3>
+      <p class="svc-text">Complete civil finishing, masonry, waterproofing, and structural works executed with international quality standards and full safety compliance.</p>
+    </div>
+    <div class="svc rv" style="transition-delay:.1s">
+      <div class="svc-n">02</div>
+      <div class="svc-icon">🪵</div>
+      <h3 class="svc-title">Interior Contracting</h3>
+      <p class="svc-text">Custom joinery, modular workstations, paneling, wardrobes, furniture and all fit-out works crafted in-house by our skilled team.</p>
+    </div>
+    <div class="svc rv" style="transition-delay:.15s">
+      <div class="svc-n">03</div>
+      <div class="svc-icon">⚙️</div>
+      <h3 class="svc-title">MEP Services</h3>
+      <p class="svc-text">Mechanical, electrical, plumbing and fire-fighting — designed, coordinated and installed by our certified engineering team.</p>
+    </div>
+    <div class="svc rv" style="transition-delay:.2s">
+      <div class="svc-n">04</div>
+      <div class="svc-icon">📐</div>
+      <h3 class="svc-title">Design & Build</h3>
+      <p class="svc-text">From concept and 3D visualization to final handover — we manage the complete design-build lifecycle with full accountability.</p>
+    </div>
+    <div class="svc rv" style="transition-delay:.25s">
+      <div class="svc-n">05</div>
+      <div class="svc-icon">📋</div>
+      <h3 class="svc-title">Project Management</h3>
+      <p class="svc-text">End-to-end site coordination, vendor management, timeline tracking and quality assurance across multi-city rollouts.</p>
+    </div>
+    <div class="svc rv" style="transition-delay:.3s">
+      <div class="svc-n">06</div>
+      <div class="svc-icon">🍽️</div>
+      <h3 class="svc-title">F&B Specialist</h3>
+      <p class="svc-text">Deep expertise in QSR fit-outs, restaurant interiors, industrial central kitchens, hotel public areas, bar lounges and cloud kitchens.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-head rv">
+    <div>
+      <div class="label-row"><div class="label-dash"></div><span class="label-txt">Our Work</span></div>
+      <h2 class="section-h2">Featured <em>Projects</em></h2>
+    </div>
+    <a href="#contact" class="see-all">View All Projects →</a>
+  </div>
+  <div class="projects-masonry">
+    <div class="proj wide tall rv" style="transition-delay:.05s">
+      <div class="proj-bg proj-color-1"><div class="proj-placeholder"><div class="proj-placeholder-icon">🔥</div><div class="proj-placeholder-name">Barbeque Nation</div></div></div>
+      <div class="proj-info"><div class="proj-tag">Restaurant Chain · Pan India</div><div class="proj-name">Barbeque Nation</div><div class="proj-sub">128+ outlets across India & Abroad</div></div>
+    </div>
+    <div class="proj rv" style="transition-delay:.1s">
+      <div class="proj-bg proj-color-2"><div class="proj-placeholder"><div class="proj-placeholder-icon">☕</div><div class="proj-placeholder-name">Third Wave Coffee</div></div></div>
+      <div class="proj-info"><div class="proj-tag">Café Chain · Multi-City</div><div class="proj-name">Third Wave Coffee</div><div class="proj-sub">65 stores in 9 months</div></div>
+    </div>
+    <div class="proj rv" style="transition-delay:.15s">
+      <div class="proj-bg proj-color-3"><div class="proj-placeholder"><div class="proj-placeholder-icon">🍵</div><div class="proj-placeholder-name">Mocha</div></div></div>
+      <div class="proj-info"><div class="proj-tag">Café Chain · Pan India</div><div class="proj-name">Mocha Coffees</div><div class="proj-sub">34 stores across India</div></div>
+    </div>
+    <div class="proj rv" style="transition-delay:.2s">
+      <div class="proj-bg proj-color-4"><div class="proj-placeholder"><div class="proj-placeholder-icon">🏬</div><div class="proj-placeholder-name">Social</div></div></div>
+      <div class="proj-info"><div class="proj-tag">Bar & Café · Pan India</div><div class="proj-name">Social</div><div class="proj-sub">15 stores across India</div></div>
+    </div>
+    <div class="proj rv" style="transition-delay:.25s">
+      <div class="proj-bg proj-color-5"><div class="proj-placeholder"><div class="proj-placeholder-icon">🍕</div><div class="proj-placeholder-name">Onesta</div></div></div>
+      <div class="proj-info"><div class="proj-tag">Restaurant · Pan India</div><div class="proj-name">Onesta Pizzeria</div><div class="proj-sub">23 stores across India</div></div>
+    </div>
+    <div class="proj rv" style="transition-delay:.3s">
+      <div class="proj-bg proj-color-6"><div class="proj-placeholder"><div class="proj-placeholder-icon">🏢</div><div class="proj-placeholder-name">Sara Futura</div></div></div>
+      <div class="proj-info"><div class="proj-tag">Corporate HQ · Bengaluru</div><div class="proj-name">Sara Futura</div><div class="proj-sub">50,000 sqft, 350+ workstations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="brands-head rv">
+    <div>
+      <div class="label-row"><div class="label-dash"></div><span class="label-txt">Our Clients</span></div>
+      <h2 class="section-h2">Brands That<br><em>Trust Us</em></h2>
+    </div>
+    <p class="brands-desc">From fast-growing startups to iconic national chains — India's most celebrated hospitality and retail brands choose LaxMi for their spaces.</p>
+  </div>
+  <div class="brands-tiled">
+    <div class="brand-tile rv" style="transition-delay:.03s"><div class="brand-tile-icon">🔥</div><div class="brand-tile-name">Barbeque Nation</div></div>
+    <div class="brand-tile rv" style="transition-delay:.06s"><div class="brand-tile-icon">☕</div><div class="brand-tile-name">Third Wave Coffee</div></div>
+    <div class="brand-tile rv" style="transition-delay:.09s"><div class="brand-tile-icon">🏬</div><div class="brand-tile-name">Social</div></div>
+    <div class="brand-tile rv" style="transition-delay:.12s"><div class="brand-tile-icon">🍱</div><div class="brand-tile-name">Smoke House Deli</div></div>
+    <div class="brand-tile rv" style="transition-delay:.15s"><div class="brand-tile-icon">🌿</div><div class="brand-tile-name">Rameshwaram Café</div></div>
+    <div class="brand-tile rv" style="transition-delay:.18s"><div class="brand-tile-icon">🔺</div><div class="brand-tile-name">Samosa Party</div></div>
+    <div class="brand-tile rv" style="transition-delay:.21s"><div class="brand-tile-icon">🍵</div><div class="brand-tile-name">Mocha</div></div>
+    <div class="brand-tile rv" style="transition-delay:.24s"><div class="brand-tile-icon">🍕</div><div class="brand-tile-name">Pizza Hut</div></div>
+    <div class="brand-tile rv" style="transition-delay:.27s"><div class="brand-tile-icon">🫓</div><div class="brand-tile-name">Onesta Pizzeria</div></div>
+    <div class="brand-tile rv" style="transition-delay:.3s"><div class="brand-tile-icon">✨</div><div class="brand-tile-name">Farzi Café</div></div>
+    <div class="brand-tile rv" style="transition-delay:.33s"><div class="brand-tile-icon">🍛</div><div class="brand-tile-name">Thalappakatti</div></div>
+    <div class="brand-tile rv" style="transition-delay:.36s"><div class="brand-tile-icon">🍔</div><div class="brand-tile-name">Johnny Rockets</div></div>
+    <div class="brand-tile rv" style="transition-delay:.39s"><div class="brand-tile-icon">🏙️</div><div class="brand-tile-name">Mumbai Pav Co.</div></div>
+    <div class="brand-tile rv" style="transition-delay:.42s"><div class="brand-tile-icon">💼</div><div class="brand-tile-name">Sara Futura</div></div>
+    <div class="brand-tile rv" style="transition-delay:.45s"><div class="brand-tile-icon">🌊</div><div class="brand-tile-name">Saltwater Café</div></div>
+    <div class="brand-tile rv" style="transition-delay:.48s"><div class="brand-tile-icon">🍩</div><div class="brand-tile-name">Krispy Kreme</div></div>
+    <div class="brand-tile rv" style="transition-delay:.51s"><div class="brand-tile-icon">🥐</div><div class="brand-tile-name">Harley's Baking</div></div>
+    <div class="brand-tile rv" style="transition-delay:.54s"><div class="brand-tile-icon">🌺</div><div class="brand-tile-name">Papaya</div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-wrap">
+    <div class="process-sticky rvl">
+      <div class="label-row"><div class="label-dash"></div><span class="label-txt">How We Work</span></div>
+      <h2 class="section-h2">A Process Built<br>for <em>Excellence</em></h2>
+      <p class="process-p">Every project starts with understanding your vision. We plan precisely and execute with our trained team — delivering on time, on budget, beyond expectation.</p>
+      <a href="#contact" class="btn-fill">Start Your Project</a>
+      <div class="process-visual" style="margin-top:40px">
+        <div class="process-visual-big">5★</div>
+        <div class="process-visual-sub">Client Satisfaction Rate</div>
+      </div>
+    </div>
+    <div class="steps rvr">
+      <div class="step"><div class="step-n">01</div><div><div class="step-title">Discovery & Brief</div><div class="step-body">We begin by deeply understanding your brand, functional requirements, budget, and timeline — establishing a crystal-clear project brief before anything begins.</div></div></div>
+      <div class="step"><div class="step-n">02</div><div><div class="step-title">Concept Design & BOQ</div><div class="step-body">Our designers present 3D concepts, material boards, and detailed Bills of Quantities — complete cost transparency before a single nail is hammered.</div></div></div>
+      <div class="step"><div class="step-n">03</div><div><div class="step-title">Procurement & Planning</div><div class="step-body">Parallel procurement, vendor coordination, and a segmented project schedule. Every resource is planned and optimized upfront for maximum efficiency.</div></div></div>
+      <div class="step"><div class="step-n">04</div><div><div class="step-title">Execution & Monitoring</div><div class="step-body">On-site engineers, supervisors and craftsmen execute with daily monitoring, safety compliance, and rigorous quality checks at every milestone.</div></div></div>
+      <div class="step"><div class="step-n">05</div><div><div class="step-title">Handover & Relationship</div><div class="step-body">Thorough snagging, client walkthrough, and formal handover. We don't look at short-term gains — we build long-term partnerships.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="label-row rv"><div class="label-dash"></div><span class="label-txt">Client Words</span></div>
+  <h2 class="section-h2 rv" style="margin-bottom:70px">What Our <em>Clients</em> Say</h2>
+  <div class="testi-grid">
+    <div class="testi rv" style="transition-delay:.05s">
+      <span class="testi-mark">"</span>
+      <p class="testi-text">LaxMi delivered our Bengaluru outlet on time with exceptional finish. Their team understood the Rameshwaram Café identity deeply — the result speaks for itself.</p>
+      <div class="testi-sep"></div>
+      <div class="testi-who">Operations Head</div>
+      <div class="testi-role">The Rameshwaram Café, BTM Layout</div>
+    </div>
+    <div class="testi rv" style="transition-delay:.12s">
+      <span class="testi-mark">"</span>
+      <p class="testi-text">65 Third Wave Coffee stores across five cities in 9 months — LaxMi's project management capability made what seemed impossible, effortless.</p>
+      <div class="testi-sep"></div>
+      <div class="testi-who">Expansion Director</div>
+      <div class="testi-role">Heisetasse Beverages (Third Wave Coffee)</div>
+    </div>
+    <div class="testi rv" style="transition-delay:.2s">
+      <span class="testi-mark">"</span>
+      <p class="testi-text">From our central kitchens to 128+ restaurant outlets across India — LaxMi has been our most reliable partner. We simply trust them with every new project.</p>
+      <div class="testi-sep"></div>
+      <div class="testi-who">Project Head</div>
+      <div class="testi-role">Barbeque Nation Hospitality Ltd.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="values-grid">
+    <div class="values-left rvl">
+      <div class="label-row"><div class="label-dash"></div><span class="label-txt">Our Values</span></div>
+      <h2 class="section-h2">Built on Trust,<br>Delivered with <em>Pride</em></h2>
+      <p class="values-left-p">We don't just build interiors — we build relationships. Our philosophy: deliver outstanding work through dedication, and clients will keep coming back. That's why, 30 years on, the same brands return for every new project.</p>
+      <a href="#contact" class="btn-fill">Work With Us</a>
+    </div>
+    <div class="values-cards rvr">
+      <div class="value-c">
+        <div class="value-c-line"></div>
+        <div class="value-c-icon">⏱️</div>
+        <div class="value-c-title">Time Bound</div>
+        <div class="value-c-text">Strict timelines respected on every project. Delays cost money — we understand that deeply.</div>
+      </div>
+      <div class="value-c">
+        <div class="value-c-line"></div>
+        <div class="value-c-icon">✦</div>
+        <div class="value-c-title">Quality Work</div>
+        <div class="value-c-text">Mandatory quality checks at every phase — from procurement to final finishing.</div>
+      </div>
+      <div class="value-c">
+        <div class="value-c-line"></div>
+        <div class="value-c-icon">◎</div>
+        <div class="value-c-title">Affordable</div>
+        <div class="value-c-text">Transparent billing and competitive pricing without compromising on quality or safety.</div>
+      </div>
+      <div class="value-c">
+        <div class="value-c-line"></div>
+        <div class="value-c-icon">🤝</div>
+        <div class="value-c-title">Long-term Vision</div>
+        <div class="value-c-text">We don't look at short-term gains. Every client is a long-term partner to grow with.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left rvl">
+      <div class="label-row"><div class="label-dash"></div><span class="label-txt">Get In Touch</span></div>
+      <h2 class="section-h2">Let's Build Something<br><em>Extraordinary</em></h2>
+      <p class="contact-lead">Whether you're opening your first outlet or your hundredth — we're ready to make your vision a reality.</p>
+      <div class="contact-details">
+        <div class="cd">
+          <div class="cd-icon">📍</div>
+          <div><div class="cd-label">Office</div><div class="cd-val">119, DS Max Sunworth, Kempagowda Main Road,<br>GNR Layout, Hallehalli, Kithiganur,<br>Bengaluru – 560043, Karnataka</div></div>
+        </div>
+        <div class="cd">
+          <div class="cd-icon">📞</div>
+          <div><div class="cd-label">Phone</div><div class="cd-val">+91 70457 17648 (Lax)<br>+91 93524 28704 (Mitesh)</div></div>
+        </div>
+        <div class="cd">
+          <div class="cd-icon">✉️</div>
+          <div><div class="cd-label">Email</div><div class="cd-val">mail.lax.mi2025@gmail.com</div></div>
+        </div>
+        <div class="cd">
+          <div class="cd-icon">🏛️</div>
+          <div><div class="cd-label">GST & PAN</div><div class="cd-val">GST: 29AAMFL5137B1ZB · PAN: AAMFL5137B</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rvr">
+      <form class="contact-form" onsubmit="return false;">
+        <div class="cf-row">
+          <div class="cf-group"><label class="cf-label">Your Name</label><input type="text" class="cf-input" placeholder="Full Name"></div>
+          <div class="cf-group"><label class="cf-label">Company</label><input type="text" class="cf-input" placeholder="Brand / Company"></div>
+        </div>
+        <div class="cf-row">
+          <div class="cf-group"><label class="cf-label">Phone</label><input type="tel" class="cf-input" placeholder="+91 XXXXX XXXXX"></div>
+          <div class="cf-group"><label class="cf-label">Email</label><input type="email" class="cf-input" placeholder="you@company.com"></div>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Project Type</label>
+          <select class="cf-select cf-input">
+            <option value="">Select project category</option>
+            <option>Restaurant / QSR</option>
+            <option>Café / Bakery</option>
+            <option>Pub / Bar</option>
+            <option>Cloud Kitchen</option>
+            <option>Retail Shop</option>
+            <option>Corporate Office</option>
+            <option>Hotel / Hospitality</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cf-group"><label class="cf-label">City / Location</label><input type="text" class="cf-input" placeholder="City where the project is located"></div>
+        <div class="cf-group"><label class="cf-label">Project Details</label><textarea class="cf-textarea" placeholder="Brief description, approximate area, timeline, budget range..."></textarea></div>
+        <button type="submit" class="cf-submit">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-name">LAX<span>·MI</span></div>
+      <p class="footer-bio">Design & Build Interior + Construction Solutions for restaurants, cafés, retail spaces and offices. Making your dream into reality for 30+ years across India.</p>
+      <div class="footer-socials">
+        <a href="#" class="fsoc">in</a>
+        <a href="#" class="fsoc">ig</a>
+        <a href="#" class="fsoc">wa</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <div class="footer-links">
+        <a href="#services">Civil & Construction</a>
+        <a href="#services">Interior Contracting</a>
+        <a href="#services">MEP Services</a>
+        <a href="#services">Design & Build</a>
+        <a href="#services">Project Management</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Sectors</div>
+      <div class="footer-links">
+        <a href="#">Restaurants & QSR</a>
+        <a href="#">Cafés & Bakeries</a>
+        <a href="#">Pubs & Bars</a>
+        <a href="#">Corporate Offices</a>
+        <a href="#">Cloud Kitchens</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a href="#about">About Us</a>
+        <a href="#projects">Our Projects</a>
+        <a href="#brands">Clients</a>
+        <a href="#process">Our Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <b>LaxMi Enterprises</b>. All rights reserved. Bengaluru, India.</div>
+    <div class="footer-gst">GST: 29AAMFL5137B1ZB · PAN: AAMFL5137B</div>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cur'), ring = document.getElementById('cur-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+  (function animR() { rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animR); })();
+  document.querySelectorAll('a,button,.svc,.brand-tile,.proj,.testi,.value-c,.step,.about-feature').forEach(el => {
+    el.addEventListener('mouseenter',()=>ring.classList.add('big'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('big'));
+  });
+
+  // Nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+  // Reveal
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }), { threshold: 0.08, rootMargin:'0px 0px -50px 0px' });
+  document.querySelectorAll('.rv,.rvl,.rvr').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
