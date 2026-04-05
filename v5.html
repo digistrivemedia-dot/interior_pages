@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaxMi Enterprises — Interior & Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#B8FF57;       /* electric green */
+  --g2:#94E832;
+  --g3:#D4FF99;
+  --blk:#0D0D0D;
+  --blk2:#161616;
+  --blk3:#1F1F1F;
+  --wht:#F8F8F4;
+  --wht2:#EFEFEB;
+  --wht3:#E4E4DF;
+  --muted:#888884;
+  --red:#FF3B30;
+  --border:2px solid var(--blk);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--wht);
+  color:var(--blk);
+  font-family:'Manrope',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+  cursor:none;
+}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--wht2);}
+::-webkit-scrollbar-thumb{background:var(--g);}
+
+/* ── CURSOR */
+#c{position:fixed;width:14px;height:14px;background:var(--g);border:2px solid var(--blk);pointer-events:none;z-index:9999;transform:translate(-50%,-50%) rotate(45deg);transition:transform .15s;}
+#cr{position:fixed;width:46px;height:46px;border:2px solid var(--blk);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s,border-radius .3s;}
+#cr.r{width:70px;height:70px;border-color:var(--g);border-radius:50%;}
+
+/* ── LOADER */
+#loader{
+  position:fixed;inset:0;z-index:9000;
+  background:var(--blk);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease, visibility .6s;
+}
+#loader.done{opacity:0;visibility:hidden;}
+.loader-inner{text-align:center;}
+.loader-logo{font-family:'Bebas Neue',sans-serif;font-size:80px;color:var(--g);letter-spacing:4px;line-height:1;}
+.loader-bar-wrap{width:260px;height:2px;background:rgba(255,255,255,.1);margin:24px auto 0;}
+.loader-bar{height:2px;width:0;background:var(--g);transition:width .05s linear;}
+.loader-pct{font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(255,255,255,.4);margin-top:12px;letter-spacing:3px;}
+
+/* ── NAV */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:800;
+  display:flex;align-items:stretch;
+  border-bottom:var(--border);
+  background:var(--wht);
+  height:64px;
+}
+.nav-logo-block{
+  display:flex;align-items:center;gap:0;
+  border-right:var(--border);
+  padding:0 28px;
+  text-decoration:none;
+}
+.nav-logo-sq{
+  width:36px;height:36px;background:var(--g);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--blk);
+  border:2px solid var(--blk);flex-shrink:0;
+}
+.nav-logo-txt{margin-left:12px;}
+.nav-logo-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--blk);line-height:1;}
+.nav-logo-sub{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+.nav-links{display:flex;align-items:center;flex:1;padding:0 20px;gap:6px;}
+.nav-links a{
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blk);text-decoration:none;padding:6px 14px;
+  border:2px solid transparent;transition:all .2s;
+}
+.nav-links a:hover{border-color:var(--blk);background:var(--g);}
+.nav-right{display:flex;align-items:stretch;margin-left:auto;border-left:var(--border);}
+.nav-cta{
+  padding:0 28px;display:flex;align-items:center;
+  font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+  background:var(--blk);color:var(--g);text-decoration:none;
+  transition:background .25s,color .25s;
+  white-space:nowrap;
+}
+.nav-cta:hover{background:var(--g);color:var(--blk);}
+.nav-available{
+  padding:0 20px;display:flex;align-items:center;gap:8px;
+  border-right:var(--border);
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--muted);
+}
+.nav-dot{width:7px;height:7px;background:var(--g);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* ── HERO */
+#hero{
+  min-height:100vh;
+  padding-top:64px;
+  display:grid;
+  grid-template-rows:1fr auto;
+  background:var(--wht);
+  position:relative;
+  overflow:hidden;
+}
+.hero-main{
+  display:grid;
+  grid-template-columns:80px 1fr 420px;
+  min-height:calc(100vh - 64px);
+}
+
+/* Left vertical strip */
+.hero-strip{
+  border-right:var(--border);
+  display:flex;flex-direction:column;
+  align-items:center;
+  padding:40px 0;
+  gap:0;
+}
+.hero-strip-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:2px;color:var(--muted);
+  writing-mode:vertical-rl;text-orientation:mixed;
+  transform:rotate(180deg);
+  padding:20px 0;
+}
+.hero-strip-line{flex:1;width:1px;background:var(--wht3);}
+.hero-strip-year{
+  font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:3px;
+  color:var(--blk);writing-mode:vertical-rl;transform:rotate(180deg);
+  padding:20px 0;
+}
+
+/* Center hero content */
+.hero-center{
+  padding:60px 56px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  border-right:var(--border);
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  border:2px solid var(--blk);padding:8px 16px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blk);
+  align-self:flex-start;
+  background:var(--g);
+}
+.hero-tag-dot{width:6px;height:6px;background:var(--blk);border-radius:50%;}
+
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(100px,13vw,200px);
+  line-height:.87;
+  letter-spacing:-2px;
+  color:var(--blk);
+  margin:auto 0;
+}
+.hero-h1 .stroke{
+  -webkit-text-stroke:2px var(--blk);
+  color:transparent;
+}
+.hero-h1 .green{color:var(--g);-webkit-text-stroke:2px var(--blk);}
+
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
+}
+.hero-desc{font-size:15px;color:var(--muted);line-height:1.85;max-width:380px;font-weight:400;}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:14px;flex-shrink:0;
+  padding:20px 36px;border:var(--border);
+  background:var(--blk);color:var(--g);
+  font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+  text-decoration:none;transition:all .25s;white-space:nowrap;
+}
+.hero-btn:hover{background:var(--g);color:var(--blk);}
+.hero-btn-arr{font-size:20px;transition:transform .3s;}
+.hero-btn:hover .hero-btn-arr{transform:translate(4px,-4px);}
+
+/* Right panel */
+.hero-right{
+  background:var(--blk);
+  display:flex;flex-direction:column;
+}
+.hero-right-top{
+  flex:1;display:flex;flex-direction:column;
+  padding:50px 40px;gap:0;
+  border-bottom:2px solid rgba(255,255,255,.08);
+}
+.hero-stat{padding:32px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.hero-stat:last-child{border-bottom:none;}
+.hero-stat-n{
+  font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--wht);line-height:1;
+}
+.hero-stat-n sup{font-size:30px;color:var(--g);vertical-align:super;}
+.hero-stat-l{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px;}
+.hero-right-bot{
+  padding:30px 40px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.hrb-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);}
+.hrb-val{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.5px;}
+
+/* hero diagonal deco */
+.hero-deco{
+  position:absolute;top:64px;left:80px;right:420px;
+  height:6px;background:var(--g);
+  clip-path:polygon(0 0,calc(100% - 30px) 0,100% 100%,0 100%);
+  pointer-events:none;
+}
+
+/* ── MARQUEE BAR */
+.mbar{
+  border-top:var(--border);border-bottom:var(--border);
+  background:var(--blk);overflow:hidden;padding:0;
+  display:flex;
+}
+.mbar-label{
+  flex-shrink:0;background:var(--g);padding:16px 28px;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--blk);
+  border-right:var(--border);display:flex;align-items:center;
+  white-space:nowrap;
+}
+.mbar-track{overflow:hidden;flex:1;}
+.mbar-inner{display:inline-flex;animation:mrun 22s linear infinite;white-space:nowrap;}
+.mbar-item{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(255,255,255,.5);padding:18px 30px;
+}
+.mbar-item.hi{color:var(--g);}
+@keyframes mrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── ABOUT */
+#about{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--border);}
+.about-l{
+  padding:100px 70px;border-right:var(--border);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.sec-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:28px;
+  display:flex;align-items:center;gap:12px;
+}
+.sec-tag::before{content:'';width:24px;height:2px;background:var(--g);}
+.about-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(56px,6vw,88px);line-height:.9;
+  letter-spacing:-1px;color:var(--blk);margin-bottom:36px;
+}
+.about-h span{
+  display:block;color:transparent;
+  -webkit-text-stroke:2px var(--blk);
+}
+.about-body{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:16px;}
+.about-cta{
+  display:inline-flex;align-items:center;gap:12px;margin-top:40px;
+  font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blk);text-decoration:none;border-bottom:2px solid var(--blk);
+  padding-bottom:4px;transition:color .25s,border-color .25s;
+}
+.about-cta:hover{color:var(--g2);border-color:var(--g2);}
+
+.about-r{
+  display:grid;grid-template-rows:1fr 1fr;
+}
+.about-card{
+  padding:60px 60px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  border-bottom:var(--border);position:relative;overflow:hidden;
+  transition:background .35s;
+}
+.about-card:last-child{border-bottom:none;}
+.about-card:hover{background:var(--g);}
+.about-card-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:120px;color:var(--blk);line-height:1;
+  position:absolute;top:-10px;right:40px;opacity:.06;
+  pointer-events:none;transition:opacity .35s;
+}
+.about-card:hover .about-card-big{opacity:.18;}
+.about-card-num{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:1;color:var(--blk);}
+.about-card-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:8px;transition:color .35s;}
+.about-card:hover .about-card-label{color:var(--blk);}
+
+/* ── SERVICES */
+#services{background:var(--blk);color:var(--wht);border-bottom:var(--border);}
+.services-wrap{display:grid;grid-template-columns:360px 1fr;}
+.services-left{
+  padding:80px 60px;border-right:2px solid rgba(255,255,255,.08);
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:sticky;top:64px;height:calc(100vh - 64px);
+}
+.sec-tag-w{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:28px;display:flex;align-items:center;gap:12px;}
+.sec-tag-w::before{content:'';width:24px;height:2px;background:var(--g);}
+.services-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,5.5vw,84px);line-height:.88;letter-spacing:-1px;color:var(--wht);}
+.services-h em{font-style:normal;color:var(--g);}
+.services-sub{font-size:14px;color:rgba(255,255,255,.45);line-height:1.85;margin-top:32px;}
+.services-count{font-family:'Bebas Neue',sans-serif;font-size:120px;color:rgba(255,255,255,.04);line-height:1;margin-top:auto;}
+
+.services-right{}
+.svc-item{
+  padding:52px 60px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  display:grid;grid-template-columns:60px 1fr 60px;gap:28px;align-items:start;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.svc-item::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:3px;
+  background:var(--g);transition:width .4s;
+}
+.svc-item:hover::after{width:100%;}
+.svc-item:hover{background:rgba(184,255,87,.04);}
+.svc-n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(255,255,255,.2);padding-top:6px;}
+.svc-body{}
+.svc-title{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--wht);letter-spacing:.5px;margin-bottom:12px;line-height:1;transition:color .3s;}
+.svc-item:hover .svc-title{color:var(--g);}
+.svc-text{font-size:14px;color:rgba(255,255,255,.4);line-height:1.8;}
+.svc-ico{
+  width:52px;height:52px;border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  transition:background .3s,border-color .3s;
+}
+.svc-item:hover .svc-ico{background:var(--g);border-color:var(--g);}
+
+/* ── PROJECTS - FULL BLEED GRID */
+#projects{background:var(--wht);border-bottom:var(--border);}
+.proj-head{
+  display:grid;grid-template-columns:1fr auto;align-items:end;
+  padding:80px 70px 60px;border-bottom:var(--border);
+}
+.proj-head-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,7vw,100px);line-height:.88;letter-spacing:-1px;}
+.proj-head-h em{color:transparent;-webkit-text-stroke:2px var(--blk);font-style:normal;}
+.proj-see{
+  font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blk);text-decoration:none;
+  border:var(--border);padding:14px 24px;
+  transition:all .25s;white-space:nowrap;
+}
+.proj-see:hover{background:var(--blk);color:var(--g);}
+
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);border-left:var(--border);}
+.proj-cell{
+  border-right:var(--border);border-bottom:var(--border);
+  aspect-ratio:4/5;position:relative;overflow:hidden;
+  background:var(--blk2);
+}
+.proj-cell.wide{grid-column:span 2;aspect-ratio:8/5;}
+.proj-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .55s ease;
+}
+.proj-cell:hover .proj-bg{transform:scale(1.08);}
+.pb1{background:linear-gradient(145deg,#0A2A5C,#040D1E);}
+.pb2{background:linear-gradient(145deg,#5C1A1A,#1A0505);}
+.pb3{background:linear-gradient(145deg,#0A3320,#021208);}
+.pb4{background:linear-gradient(145deg,#302210,#100A04);}
+.pb5{background:linear-gradient(145deg,#350F30,#100508);}
+.pb6{background:linear-gradient(145deg,#1A2E0A,#080F03);}
+.proj-art{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.proj-art-ico{font-size:52px;opacity:.15;}
+.proj-art-txt{font-family:'Bebas Neue',sans-serif;font-size:26px;color:rgba(255,255,255,.1);text-align:center;letter-spacing:2px;}
+
+.proj-info{
+  position:absolute;inset:0;padding:36px;
+  background:linear-gradient(to top,rgba(13,13,13,.97) 0%,rgba(13,13,13,.4) 50%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  transform:translateY(20px);opacity:0;transition:all .4s;
+}
+.proj-cell:hover .proj-info{transform:translateY(0);opacity:1;}
+.proj-info-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);margin-bottom:8px;}
+.proj-info-name{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--wht);letter-spacing:.5px;line-height:1;}
+.proj-info-sub{font-size:13px;color:rgba(255,255,255,.55);margin-top:6px;}
+
+.proj-cell-num{
+  position:absolute;top:28px;left:28px;z-index:2;
+  font-family:'Bebas Neue',sans-serif;font-size:16px;
+  background:var(--g);color:var(--blk);padding:5px 12px;
+  letter-spacing:2px;
+}
+
+/* ── BRANDS */
+#brands{background:var(--blk2);border-bottom:var(--border);}
+.brands-top{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.brands-tl{padding:80px 70px;border-right:1px solid rgba(255,255,255,.08);}
+.brands-tr{
+  padding:80px 70px;display:flex;align-items:flex-end;
+}
+.brands-tr-p{font-size:15px;color:rgba(255,255,255,.45);line-height:1.9;max-width:400px;}
+.brands-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,6vw,84px);line-height:.88;letter-spacing:-1px;color:var(--wht);}
+.brands-h em{color:var(--g);font-style:normal;}
+.brands-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  border-left:1px solid rgba(255,255,255,.08);
+}
+.brand-c{
+  border-right:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  padding:30px 24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transition:background .3s;
+}
+.brand-c:hover{background:rgba(184,255,87,.06);}
+.brand-c-ico{font-size:24px;opacity:.35;transition:opacity .3s;}
+.brand-c:hover .brand-c-ico{opacity:.7;}
+.brand-c-name{font-family:'Manrope',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.35);text-align:center;line-height:1.3;transition:color .3s;}
+.brand-c:hover .brand-c-name{color:var(--g);}
+
+/* ── PROCESS - DIAGONAL LAYOUT */
+#process{background:var(--wht);border-bottom:var(--border);}
+.process-intro{
+  padding:100px 70px 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;
+  border-bottom:var(--border);
+}
+.process-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,6.5vw,90px);line-height:.88;letter-spacing:-1px;}
+.process-h em{color:transparent;-webkit-text-stroke:2px var(--blk);font-style:normal;}
+.process-intro-p{font-size:15px;color:var(--muted);line-height:1.9;}
+.process-cta{
+  display:inline-flex;align-items:center;gap:12px;margin-top:32px;
+  padding:18px 38px;background:var(--blk);color:var(--g);
+  font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+  text-decoration:none;border:var(--border);transition:all .25s;
+}
+.process-cta:hover{background:var(--g);color:var(--blk);}
+
+.process-steps{display:grid;grid-template-columns:repeat(5,1fr);border-left:var(--border);}
+.pstep{
+  border-right:var(--border);border-top:var(--border);
+  padding:56px 40px;position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.pstep:hover{background:var(--g);}
+.pstep-n{
+  font-family:'Bebas Neue',sans-serif;font-size:100px;color:var(--blk);
+  opacity:.06;line-height:1;margin-bottom:-20px;position:absolute;top:-10px;right:20px;
+  pointer-events:none;transition:opacity .3s;
+}
+.pstep:hover .pstep-n{opacity:.15;}
+.pstep-ball{
+  width:40px;height:40px;border:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--blk);
+  margin-bottom:28px;position:relative;z-index:1;
+  transition:background .3s;
+}
+.pstep:hover .pstep-ball{background:var(--blk);color:var(--g);}
+.pstep-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--blk);letter-spacing:.5px;margin-bottom:12px;position:relative;z-index:1;line-height:1.05;}
+.pstep-body{font-size:12.5px;color:var(--muted);line-height:1.75;position:relative;z-index:1;}
+.pstep:hover .pstep-body{color:var(--blk2);}
+
+/* ── TESTIMONIALS */
+#testi{background:var(--wht2);border-bottom:var(--border);}
+.testi-head{padding:80px 70px 60px;border-bottom:var(--border);}
+.testi-head-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,6vw,80px);line-height:.88;letter-spacing:-1px;}
+.testi-head-h em{color:var(--g);-webkit-text-stroke:1.5px var(--blk);font-style:normal;}
+.testi-cards{display:grid;grid-template-columns:repeat(3,1fr);border-left:var(--border);}
+.tcard{
+  border-right:var(--border);border-bottom:var(--border);
+  padding:56px 50px;position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.tcard:hover{background:var(--g);}
+.tcard-q{
+  font-family:'Bebas Neue',sans-serif;font-size:100px;line-height:.7;
+  color:var(--blk);opacity:.07;margin-bottom:16px;
+}
+.tcard-txt{
+  font-size:17px;font-weight:400;line-height:1.75;color:var(--blk);
+  margin-bottom:36px;font-style:italic;
+}
+.tcard:hover .tcard-txt{color:var(--blk);}
+.tcard-div{width:30px;height:3px;background:var(--blk);margin-bottom:20px;transition:background .3s;}
+.tcard:hover .tcard-div{background:var(--blk);}
+.tcard-name{font-size:13px;font-weight:800;color:var(--blk);letter-spacing:.5px;}
+.tcard-role{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-top:4px;transition:color .3s;}
+.tcard:hover .tcard-role{color:var(--blk2);}
+
+/* ── CONTACT */
+#contact{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--border);}
+.contact-l{
+  background:var(--blk);padding:100px 70px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-right:2px solid rgba(255,255,255,.08);
+}
+.contact-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,6vw,84px);line-height:.88;letter-spacing:-1px;color:var(--wht);margin-bottom:32px;}
+.contact-h em{color:var(--g);font-style:normal;}
+.contact-lp{font-size:15px;color:rgba(255,255,255,.45);line-height:1.9;margin-bottom:60px;}
+.contact-infos{display:flex;flex-direction:column;gap:28px;}
+.ci{display:flex;gap:16px;align-items:flex-start;}
+.ci-badge{
+  flex-shrink:0;width:36px;height:36px;background:var(--g);
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  border:2px solid var(--blk);
+}
+.ci-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:4px;}
+.ci-val{font-size:13.5px;color:rgba(255,255,255,.65);line-height:1.6;}
+.contact-r{
+  background:var(--wht);padding:100px 70px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.contact-form-h{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:.5px;color:var(--blk);margin-bottom:40px;}
+.cf{display:flex;flex-direction:column;gap:0;}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;}
+.cff{display:flex;flex-direction:column;gap:0;border:var(--border);margin:-1px 0 0 -1px;}
+.cfl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);padding:14px 18px 0;}
+.cfi,.cfs,.cft{
+  border:none;padding:8px 18px 14px;
+  font-family:'Manrope',sans-serif;font-size:14px;color:var(--blk);
+  background:transparent;outline:none;transition:background .25s;cursor:none;
+}
+.cff:focus-within{background:var(--g);}
+.cff:focus-within .cfl{color:var(--blk);}
+.cfi::placeholder,.cft::placeholder{color:var(--wht3);}
+.cft{resize:none;min-height:120px;}
+.cfs{appearance:none;color:var(--muted);}
+.cf-sub{
+  border:var(--border);padding:20px 40px;
+  background:var(--blk);color:var(--g);
+  font-family:'Manrope',sans-serif;font-size:11px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;cursor:none;
+  margin-top:-1px;align-self:flex-start;transition:all .25s;
+}
+.cf-sub:hover{background:var(--g);color:var(--blk);}
+
+/* ── FOOTER */
+footer{background:var(--blk);border-top:var(--border);}
+.footer-top{
+  display:grid;grid-template-columns:1fr repeat(3,auto);gap:0;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.ft-brand{
+  padding:60px 70px;border-right:1px solid rgba(255,255,255,.08);
+}
+.ft-logo{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:3px;color:var(--wht);line-height:1;}
+.ft-logo em{color:var(--g);font-style:normal;}
+.ft-sub{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:20px;}
+.ft-bio{font-size:13px;color:rgba(255,255,255,.35);line-height:1.85;max-width:280px;margin-bottom:28px;}
+.ft-soc{display:flex;gap:8px;}
+.fts{
+  width:36px;height:36px;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.4);
+  text-decoration:none;transition:all .25s;
+}
+.fts:hover{background:var(--g);color:var(--blk);border-color:var(--g);}
+.ft-col{padding:60px 50px;border-right:1px solid rgba(255,255,255,.08);}
+.ft-col:last-child{border-right:none;}
+.ftc-title{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:24px;}
+.ft-links{display:flex;flex-direction:column;gap:12px;}
+.ft-links a{font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .25s;font-weight:400;}
+.ft-links a:hover{color:var(--g);}
+.footer-bottom{
+  padding:24px 70px;display:flex;justify-content:space-between;align-items:center;
+}
+.fb-c{font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.2);}
+.fb-c b{color:rgba(255,255,255,.4);}
+.fb-g{font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.15);letter-spacing:.5px;}
+
+/* ── REVEALS */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease;}
+.rvl{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease;}
+.rvr{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on,.rvl.on,.rvr.on{opacity:1;transform:translate(0);}
+
+/* ── RESPONSIVE */
+@media(max-width:1100px){
+  .hero-main{grid-template-columns:0 1fr 0;}
+  .hero-strip,.hero-right{display:none;}
+  .hero-center{padding:50px 28px;}
+  #about{grid-template-columns:1fr;}
+  .about-r{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .services-wrap{grid-template-columns:1fr;}
+  .services-left{position:static;height:auto;}
+  .proj-grid{grid-template-columns:1fr 1fr;}
+  .proj-cell.wide{grid-column:span 1;aspect-ratio:4/5;}
+  .brands-top{grid-template-columns:1fr;}
+  .brands-grid{grid-template-columns:repeat(3,1fr);}
+  .brands-tr{display:none;}
+  .process-steps{grid-template-columns:1fr;}
+  .pstep{border-top:none;border-bottom:var(--border);}
+  .testi-cards{grid-template-columns:1fr;}
+  #contact{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .process-intro{grid-template-columns:1fr;gap:30px;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-available{display:none;}
+  .hero-h1{font-size:80px;}
+  .proj-grid{grid-template-columns:1fr;}
+  .brands-grid{grid-template-columns:repeat(2,1fr);}
+  .cf-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">LAXMI</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="lbar"></div></div>
+    <div class="loader-pct" id="lpct">000%</div>
+  </div>
+</div>
+
+<div id="c"></div>
+<div id="cr"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo-block">
+    <div class="nav-logo-sq">L</div>
+    <div class="nav-logo-txt">
+      <div class="nav-logo-name">LAX·MI</div>
+      <div class="nav-logo-sub">Enterprises · Bengaluru</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#brands">Clients</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-available"><div class="nav-dot"></div>Taking Projects</div>
+    <a href="#contact" class="nav-cta">Start a Project ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-main">
+    <!-- Left strip -->
+    <div class="hero-strip">
+      <div class="hero-strip-num">INTERIOR & CONSTRUCTION</div>
+      <div class="hero-strip-line"></div>
+      <div class="hero-strip-year">EST.1995</div>
+    </div>
+
+    <!-- Center -->
+    <div class="hero-center">
+      <div>
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          Design · Build · Deliver
+        </div>
+      </div>
+      <h1 class="hero-h1">
+        WE<br>
+        MAKE<br>
+        <span class="stroke">YOUR</span><br>
+        <span class="green">DREAM</span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-desc">Interior & Construction Solutions for Retail Shops, Restaurants, Cafés, Pubs & Offices across India. 30+ years. 350+ projects. Zero compromises.</p>
+        <a href="#projects" class="hero-btn">View Work <span class="hero-btn-arr">↗</span></a>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="hero-right">
+      <div class="hero-right-top">
+        <div class="hero-stat">
+          <div class="hero-stat-n">350<sup>+</sup></div>
+          <div class="hero-stat-l">Projects Delivered</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-n">30<sup>yr</sup></div>
+          <div class="hero-stat-l">Industry Experience</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-n">40<sup>+</sup></div>
+          <div class="hero-stat-l">Brands Served</div>
+        </div>
+      </div>
+      <div class="hero-right-bot">
+        <div class="hrb-label">Location</div>
+        <div class="hrb-val">Bengaluru, Karnataka — Pan India Operations</div>
+        <div class="hrb-label" style="margin-top:16px">Services</div>
+        <div class="hrb-val">Civil · Interior · MEP · Design & Build · PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mbar">
+  <div class="mbar-label">LAXMI ENTERPRISES</div>
+  <div class="mbar-track">
+    <div class="mbar-inner">
+      <span class="mbar-item hi">Retail Shops</span><span class="mbar-item">·</span>
+      <span class="mbar-item">Restaurants</span><span class="mbar-item">·</span>
+      <span class="mbar-item hi">Cafés & Pubs</span><span class="mbar-item">·</span>
+      <span class="mbar-item">Cloud Kitchens</span><span class="mbar-item">·</span>
+      <span class="mbar-item hi">Corporate Offices</span><span class="mbar-item">·</span>
+      <span class="mbar-item">MEP Services</span><span class="mbar-item">·</span>
+      <span class="mbar-item hi">Design & Build</span><span class="mbar-item">·</span>
+      <span class="mbar-item">Project Management</span><span class="mbar-item">·</span>
+      <span class="mbar-item hi">Civil Interiors</span><span class="mbar-item">·</span>
+      <span class="mbar-item">Pan India Presence</span><span class="mbar-item">·</span>
+      <!-- repeat -->
+      <span class="mbar-item hi">Retail Shops</span><span class="mbar-item">·</span>
+      <span class="mbar-item">Restaurants</span><span class="mbar-item">·</span>
+      <span class="mbar-item hi">Cafés & Pubs</span><span class="mbar-item">·</span>
+      <span class="mbar-item">Cloud Kitchens</span><span class="mbar-item">·</span>
+      <span class="mbar-item hi">Corporate Offices</span><span class="mbar-item">·</span>
+      <span class="mbar-item">MEP Services</span><span class="mbar-item">·</span>
+      <span class="mbar-item hi">Design & Build</span><span class="mbar-item">·</span>
+      <span class="mbar-item">Project Management</span><span class="mbar-item">·</span>
+      <span class="mbar-item hi">Civil Interiors</span><span class="mbar-item">·</span>
+      <span class="mbar-item">Pan India Presence</span><span class="mbar-item">·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-l rvl">
+    <div>
+      <div class="sec-tag">Who We Are</div>
+      <h2 class="about-h">CRAFT<br>MEETS<br><span>SCALE.</span></h2>
+      <p class="about-body">With over 30 years of experience, LaxMi Enterprises is a Design & Build solution company offering Civil Interior Contracting, MEP and Project Management Services across India.</p>
+      <p class="about-body">Formerly known as Amrit Enterprises, we have worked on more than 350 QSR restaurants, cafes, pubs, cloud kitchens, retail shops and offices — for the country's most celebrated brands.</p>
+    </div>
+    <a href="#contact" class="about-cta">Start Your Project →</a>
+  </div>
+  <div class="about-r rvr">
+    <div class="about-card">
+      <div class="about-card-big">350</div>
+      <div class="about-card-num">350+</div>
+      <div class="about-card-label">Projects Delivered Across India</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-big">30</div>
+      <div class="about-card-num">30 yr</div>
+      <div class="about-card-label">Of Design & Build Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-wrap">
+    <div class="services-left">
+      <div>
+        <div class="sec-tag-w">What We Do</div>
+        <h2 class="services-h">OUR<br><em>CORE</em><br>SERVICES</h2>
+        <p class="services-sub">From raw shell to fully operational space — we handle it all. Every service, every trade, one accountable team.</p>
+      </div>
+      <div class="services-count">06</div>
+    </div>
+    <div class="services-right">
+      <div class="svc-item rv" style="transition-delay:.05s"><div class="svc-n">01</div><div class="svc-body"><div class="svc-title">Civil & Construction</div><div class="svc-text">Complete civil finishing, masonry, waterproofing, and structural works executed to international quality standards with mandatory safety compliance on every site.</div></div><div class="svc-ico">🏗️</div></div>
+      <div class="svc-item rv" style="transition-delay:.1s"><div class="svc-n">02</div><div class="svc-body"><div class="svc-title">Interior Contracting</div><div class="svc-text">Custom joinery, modular workstations, paneling, wardrobes, steel & wooden furniture — crafted in our 3,000 sqft workshop and installed by expert craftsmen.</div></div><div class="svc-ico">🪵</div></div>
+      <div class="svc-item rv" style="transition-delay:.15s"><div class="svc-n">03</div><div class="svc-body"><div class="svc-title">MEP Services</div><div class="svc-text">Mechanical, electrical, plumbing and fire-fighting systems — designed, coordinated and installed by our certified engineering team. Fully integrated with civil works.</div></div><div class="svc-ico">⚙️</div></div>
+      <div class="svc-item rv" style="transition-delay:.2s"><div class="svc-n">04</div><div class="svc-body"><div class="svc-title">Design & Build</div><div class="svc-text">From initial concept and 3D visualization to final handover — we manage the complete design-build lifecycle with one point of accountability throughout.</div></div><div class="svc-ico">📐</div></div>
+      <div class="svc-item rv" style="transition-delay:.25s"><div class="svc-n">05</div><div class="svc-body"><div class="svc-title">Project Management</div><div class="svc-text">End-to-end coordination across multi-city rollouts — timeline tracking, vendor management, site supervision and quality assurance at every milestone.</div></div><div class="svc-ico">📋</div></div>
+      <div class="svc-item rv" style="transition-delay:.3s"><div class="svc-n">06</div><div class="svc-body"><div class="svc-title">F&B & Hospitality Specialist</div><div class="svc-text">Deep domain expertise in QSR fit-outs, industrial central kitchens, restaurant interiors, hotel public areas, bar lounges and cloud kitchen setups.</div></div><div class="svc-ico">🍽️</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="proj-head rv">
+    <div>
+      <div class="sec-tag">Selected Work</div>
+      <h2 class="proj-head-h">FEATURED<br><em>PROJECTS</em></h2>
+    </div>
+    <a href="#contact" class="proj-see">View All ↗</a>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-cell wide"><span class="proj-cell-num">01</span><div class="proj-bg pb1"><div class="proj-art"><div class="proj-art-ico">🔥</div><div class="proj-art-txt">BARBEQUE NATION</div></div></div><div class="proj-info"><div class="proj-info-tag">Restaurant Chain · Pan India</div><div class="proj-info-name">Barbeque Nation</div><div class="proj-info-sub">128+ outlets across India & Abroad</div></div></div>
+    <div class="proj-cell"><span class="proj-cell-num">02</span><div class="proj-bg pb2"><div class="proj-art"><div class="proj-art-ico">☕</div><div class="proj-art-txt">THIRD WAVE COFFEE</div></div></div><div class="proj-info"><div class="proj-info-tag">Café Chain · Multi-City</div><div class="proj-info-name">Third Wave Coffee</div><div class="proj-info-sub">65 stores in 9 months</div></div></div>
+    <div class="proj-cell"><span class="proj-cell-num">03</span><div class="proj-bg pb3"><div class="proj-art"><div class="proj-art-ico">🍵</div><div class="proj-art-txt">MOCHA</div></div></div><div class="proj-info"><div class="proj-info-tag">Café Chain · Pan India</div><div class="proj-info-name">Mocha Coffees</div><div class="proj-info-sub">34 stores across India</div></div></div>
+    <div class="proj-cell"><span class="proj-cell-num">04</span><div class="proj-bg pb4"><div class="proj-art"><div class="proj-art-ico">🏬</div><div class="proj-art-txt">SOCIAL</div></div></div><div class="proj-info"><div class="proj-info-tag">Bar & Café · Pan India</div><div class="proj-info-name">Social</div><div class="proj-info-sub">15 stores across Pan India</div></div></div>
+    <div class="proj-cell"><span class="proj-cell-num">05</span><div class="proj-bg pb5"><div class="proj-art"><div class="proj-art-ico">🍕</div><div class="proj-art-txt">ONESTA</div></div></div><div class="proj-info"><div class="proj-info-tag">Pizzeria · Pan India</div><div class="proj-info-name">Onesta Pizzeria</div><div class="proj-info-sub">23 stores across India</div></div></div>
+    <div class="proj-cell"><span class="proj-cell-num">06</span><div class="proj-bg pb6"><div class="proj-art"><div class="proj-art-ico">🏢</div><div class="proj-art-txt">SARA FUTURA</div></div></div><div class="proj-info"><div class="proj-info-tag">Corporate HQ · Bengaluru</div><div class="proj-info-name">Sara Futura</div><div class="proj-info-sub">50,000 sqft · 350+ workstations</div></div></div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="brands-top">
+    <div class="brands-tl rv">
+      <div class="sec-tag-w">Trusted By</div>
+      <h2 class="brands-h">BRANDS<br>THAT <em>CHOOSE</em><br>LAXMI.</h2>
+    </div>
+    <div class="brands-tr rv">
+      <p class="brands-tr-p">From fast-growing startups to India's most iconic national chains — the country's best hospitality and retail brands choose LaxMi to build their spaces.</p>
+    </div>
+  </div>
+  <div class="brands-grid">
+    <div class="brand-c rv" style="transition-delay:.03s"><div class="brand-c-ico">🔥</div><div class="brand-c-name">Barbeque Nation</div></div>
+    <div class="brand-c rv" style="transition-delay:.06s"><div class="brand-c-ico">☕</div><div class="brand-c-name">Third Wave Coffee</div></div>
+    <div class="brand-c rv" style="transition-delay:.09s"><div class="brand-c-ico">🏬</div><div class="brand-c-name">Social</div></div>
+    <div class="brand-c rv" style="transition-delay:.12s"><div class="brand-c-ico">🍱</div><div class="brand-c-name">Smoke House Deli</div></div>
+    <div class="brand-c rv" style="transition-delay:.15s"><div class="brand-c-ico">🌿</div><div class="brand-c-name">Rameshwaram Café</div></div>
+    <div class="brand-c rv" style="transition-delay:.18s"><div class="brand-c-ico">🔺</div><div class="brand-c-name">Samosa Party</div></div>
+    <div class="brand-c rv" style="transition-delay:.21s"><div class="brand-c-ico">🍵</div><div class="brand-c-name">Mocha</div></div>
+    <div class="brand-c rv" style="transition-delay:.24s"><div class="brand-c-ico">🍕</div><div class="brand-c-name">Pizza Hut</div></div>
+    <div class="brand-c rv" style="transition-delay:.27s"><div class="brand-c-ico">🫓</div><div class="brand-c-name">Onesta Pizzeria</div></div>
+    <div class="brand-c rv" style="transition-delay:.30s"><div class="brand-c-ico">✨</div><div class="brand-c-name">Farzi Café</div></div>
+    <div class="brand-c rv" style="transition-delay:.33s"><div class="brand-c-ico">🍛</div><div class="brand-c-name">Thalappakatti</div></div>
+    <div class="brand-c rv" style="transition-delay:.36s"><div class="brand-c-ico">🍔</div><div class="brand-c-name">Johnny Rockets</div></div>
+    <div class="brand-c rv" style="transition-delay:.39s"><div class="brand-c-ico">🏙️</div><div class="brand-c-name">Mumbai Pav Co.</div></div>
+    <div class="brand-c rv" style="transition-delay:.42s"><div class="brand-c-ico">💼</div><div class="brand-c-name">Sara Futura</div></div>
+    <div class="brand-c rv" style="transition-delay:.45s"><div class="brand-c-ico">🌊</div><div class="brand-c-name">Saltwater Café</div></div>
+    <div class="brand-c rv" style="transition-delay:.48s"><div class="brand-c-ico">🍩</div><div class="brand-c-name">Krispy Kreme</div></div>
+    <div class="brand-c rv" style="transition-delay:.51s"><div class="brand-c-ico">🥐</div><div class="brand-c-name">Harley's Baking</div></div>
+    <div class="brand-c rv" style="transition-delay:.54s"><div class="brand-c-ico">🌺</div><div class="brand-c-name">Papaya</div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-intro">
+    <div class="rv">
+      <div class="sec-tag">How We Work</div>
+      <h2 class="process-h">OUR<br><em>PROCESS</em></h2>
+    </div>
+    <div class="rv" style="transition-delay:.1s">
+      <p class="process-intro-p">Every project starts with understanding your vision. We engineer a precise plan and execute with our trained team — on time, on budget, and always beyond expectation.</p>
+      <a href="#contact" class="process-cta">Start Your Project ↗</a>
+    </div>
+  </div>
+  <div class="process-steps">
+    <div class="pstep rv" style="transition-delay:.05s"><div class="pstep-n">01</div><div class="pstep-ball">01</div><div class="pstep-title">Discovery & Brief</div><div class="pstep-body">Understanding your brand, functional requirements, budget and timeline before anything else begins.</div></div>
+    <div class="pstep rv" style="transition-delay:.1s"><div class="pstep-n">02</div><div class="pstep-ball">02</div><div class="pstep-title">Concept & BOQ</div><div class="pstep-body">3D concepts, material boards and detailed Bills of Quantities — full transparency before a nail is hammered.</div></div>
+    <div class="pstep rv" style="transition-delay:.15s"><div class="pstep-n">03</div><div class="pstep-ball">03</div><div class="pstep-title">Procurement</div><div class="pstep-body">Parallel procurement and vendor coordination for maximum efficiency and optimized timelines.</div></div>
+    <div class="pstep rv" style="transition-delay:.2s"><div class="pstep-n">04</div><div class="pstep-ball">04</div><div class="pstep-title">Execution</div><div class="pstep-body">On-site engineers and craftsmen execute with daily monitoring, safety compliance and quality checks.</div></div>
+    <div class="pstep rv" style="transition-delay:.25s"><div class="pstep-n">05</div><div class="pstep-ball">05</div><div class="pstep-title">Handover</div><div class="pstep-body">Thorough snagging, client walkthrough and formal handover. The start of a long-term partnership.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="testi-head rv">
+    <div class="sec-tag">Client Words</div>
+    <h2 class="testi-head-h">WHAT THEY <em>SAY</em></h2>
+  </div>
+  <div class="testi-cards">
+    <div class="tcard rv" style="transition-delay:.05s">
+      <div class="tcard-q">"</div>
+      <p class="tcard-txt">LaxMi delivered our Bengaluru outlet on time with exceptional finish quality. Their team understood the Rameshwaram Café identity deeply — the result speaks for itself.</p>
+      <div class="tcard-div"></div>
+      <div class="tcard-name">Operations Head</div>
+      <div class="tcard-role">The Rameshwaram Café, BTM Layout</div>
+    </div>
+    <div class="tcard rv" style="transition-delay:.15s">
+      <div class="tcard-q">"</div>
+      <p class="tcard-txt">65 Third Wave stores in five cities in 9 months — LaxMi's project management capability made the seemingly impossible, truly effortless.</p>
+      <div class="tcard-div"></div>
+      <div class="tcard-name">Expansion Director</div>
+      <div class="tcard-role">Heisetasse Beverages (Third Wave Coffee)</div>
+    </div>
+    <div class="tcard rv" style="transition-delay:.25s">
+      <div class="tcard-q">"</div>
+      <p class="tcard-txt">From our central kitchens to 128+ outlets across India — LaxMi has been our most reliable partner for over a decade. We simply trust them.</p>
+      <div class="tcard-div"></div>
+      <div class="tcard-name">Project Head</div>
+      <div class="tcard-role">Barbeque Nation Hospitality Ltd.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-l rvl">
+    <div>
+      <div class="sec-tag-w">Get In Touch</div>
+      <h2 class="contact-h">LET'S<br>BUILD<br>SOMETHING<br><em>GREAT.</em></h2>
+      <p class="contact-lp">Whether you're opening your first outlet or your hundredth — we're ready to make your vision a reality. Reach out and let's begin.</p>
+    </div>
+    <div class="contact-infos">
+      <div class="ci"><div class="ci-badge">📍</div><div><div class="ci-label">Office</div><div class="ci-val">119, DS Max Sunworth, Kempagowda Main Road,<br>GNR Layout, Hallehalli, Bengaluru – 560043</div></div></div>
+      <div class="ci"><div class="ci-badge">📞</div><div><div class="ci-label">Phone</div><div class="ci-val">+91 70457 17648 &nbsp;·&nbsp; +91 93524 28704</div></div></div>
+      <div class="ci"><div class="ci-badge">✉️</div><div><div class="ci-label">Email</div><div class="ci-val">mail.lax.mi2025@gmail.com</div></div></div>
+      <div class="ci"><div class="ci-badge">🏛️</div><div><div class="ci-label">GST & PAN</div><div class="ci-val">GST: 29AAMFL5137B1ZB · PAN: AAMFL5137B</div></div></div>
+    </div>
+  </div>
+  <div class="contact-r rvr">
+    <div class="contact-form-h">SEND AN ENQUIRY</div>
+    <form class="cf" onsubmit="return false">
+      <div class="cf-row">
+        <div class="cff"><label class="cfl">Name</label><input type="text" class="cfi" placeholder="Full Name"></div>
+        <div class="cff"><label class="cfl">Company</label><input type="text" class="cfi" placeholder="Brand / Company"></div>
+      </div>
+      <div class="cf-row">
+        <div class="cff"><label class="cfl">Phone</label><input type="tel" class="cfi" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="cff"><label class="cfl">Email</label><input type="email" class="cfi" placeholder="you@company.com"></div>
+      </div>
+      <div class="cf-row">
+        <div class="cff"><label class="cfl">Project Type</label><select class="cfs"><option value="">Select category</option><option>Restaurant / QSR</option><option>Café / Bakery</option><option>Pub / Bar</option><option>Cloud Kitchen</option><option>Retail Shop</option><option>Corporate Office</option><option>Hotel</option><option>Other</option></select></div>
+        <div class="cff"><label class="cfl">City</label><input type="text" class="cfi" placeholder="Project location"></div>
+      </div>
+      <div class="cff" style="grid-column:1/-1"><label class="cfl">Project Details</label><textarea class="cft" placeholder="Brief description, area, timeline, budget..."></textarea></div>
+      <button type="submit" class="cf-sub">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="ft-brand">
+      <div class="ft-logo">LAX<em>·</em>MI</div>
+      <div class="ft-sub">Enterprises · Bengaluru, India</div>
+      <p class="ft-bio">Design & Build Interior + Construction Solutions for restaurants, cafés, retail spaces and offices across India. 30+ years. 350+ projects.</p>
+      <div class="ft-soc">
+        <a href="#" class="fts">in</a>
+        <a href="#" class="fts">ig</a>
+        <a href="#" class="fts">wa</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <div class="ftc-title">Services</div>
+      <div class="ft-links">
+        <a href="#services">Civil & Construction</a>
+        <a href="#services">Interior Contracting</a>
+        <a href="#services">MEP Services</a>
+        <a href="#services">Design & Build</a>
+        <a href="#services">Project Management</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <div class="ftc-title">Sectors</div>
+      <div class="ft-links">
+        <a href="#">Restaurants & QSR</a>
+        <a href="#">Cafés & Bakeries</a>
+        <a href="#">Pubs & Bars</a>
+        <a href="#">Corporate Offices</a>
+        <a href="#">Cloud Kitchens</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <div class="ftc-title">Company</div>
+      <div class="ft-links">
+        <a href="#about">About Us</a>
+        <a href="#projects">Our Projects</a>
+        <a href="#brands">Clients</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="fb-c">© 2025 <b>LaxMi Enterprises</b>. All rights reserved.</div>
+    <div class="fb-g">GST: 29AAMFL5137B1ZB · PAN: AAMFL5137B</div>
+  </div>
+</footer>
+
+<script>
+// ── LOADER
+const lbar=document.getElementById('lbar'),lpct=document.getElementById('lpct'),loader=document.getElementById('loader');
+let p=0;
+const iv=setInterval(()=>{
+  p+=Math.random()*4+1;
+  if(p>=100){p=100;clearInterval(iv);setTimeout(()=>loader.classList.add('done'),400);}
+  lbar.style.width=p+'%';
+  lpct.textContent=String(Math.floor(p)).padStart(3,'0')+'%';
+},40);
+
+// ── CURSOR
+const dot=document.getElementById('c'),ring=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.svc-item,.brand-c,.proj-cell,.tcard,.pstep,.about-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('r'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('r'));
+});
+
+// ── SCROLL REVEAL
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
